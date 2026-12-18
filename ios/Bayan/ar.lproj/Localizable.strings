@@ -1,0 +1,3 @@
+/* The app is Arabic only. This file makes iOS run it in Arabic, right to left, whatever the
+   phone's language, so system menus, alerts and navigation read right to left as well. */
+"app.name" = "مصحف بيان";

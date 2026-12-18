@@ -137,15 +137,17 @@ struct CircleIcon: View {
     @Environment(\.palette) private var palette
     let systemName: String
     var isActive = false
+    /// Smaller, for the reader's bars, where every point goes to the page.
+    var compact = false
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: 16, weight: .semibold))
+            .font(.system(size: compact ? 14 : 16, weight: .semibold))
             .foregroundStyle(isActive ? palette.onStrong : palette.text)
-            .frame(width: 38, height: 38)
+            .frame(width: compact ? 32 : 38, height: compact ? 32 : 38)
             .background(isActive ? palette.strong : palette.surface, in: .circle)
             .overlay { Circle().strokeBorder(palette.border) }
-            .frame(width: 44, height: 44)
+            .frame(width: 44, height: compact ? 36 : 44)
             .contentShape(.rect)
     }
 }
@@ -206,6 +208,7 @@ struct OpenMushafIcon: View {
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("الصفحة \(page.arabic)")
+        .accessibilityIdentifier("page-indicator")
     }
 
     private func leaf(isRight: Bool) -> Path {

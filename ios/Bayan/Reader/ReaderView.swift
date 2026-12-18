@@ -107,6 +107,9 @@ struct ReaderView: View {
         VStack(spacing: 0) {
             if !isImmersive { topBar.transition(.move(edge: .top).combined(with: .opacity)) }
             MushafPager(page: page, colors: palette.page, highlightedVerse: highlightedVerse, actions: actions)
+                // SwiftUI hands its right-to-left direction to UIKit, which would mirror the pager's
+                // inner scroll view and put the next page on the right. The pager places pages itself.
+                .environment(\.layoutDirection, .leftToRight)
             if !isImmersive { bottomBar.transition(.move(edge: .bottom).combined(with: .opacity)) }
         }
     }
@@ -141,11 +144,13 @@ struct ReaderView: View {
 
     private var topBar: some View {
         HStack(spacing: 4) {
-            Button { dismiss() } label: { CircleIcon(systemName: "house") }
+            Button { dismiss() } label: { CircleIcon(systemName: "house", compact: true) }
                 .accessibilityLabel("الرئيسية")
-            VStack(spacing: 1) {
+            HStack(spacing: 8) {
                 Text(content?.headerTitle ?? "").font(.quranic(17)).lineLimit(1).minimumScaleFactor(0.55)
-                Text(content?.juzTitle ?? "").font(.quranic(12)).foregroundStyle(palette.muted).lineLimit(1)
+                Circle().fill(palette.muted.opacity(0.6)).frame(width: 3, height: 3)
+                Text(content?.juzTitle ?? "").font(.quranic(13)).foregroundStyle(palette.muted)
+                    .lineLimit(1).fixedSize()
             }
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .combine)
@@ -157,12 +162,12 @@ struct ReaderView: View {
                 Button("حفظ فاصل لهذه الصفحة", systemImage: "bookmark.fill", action: bookmarkPage)
                 Button("مظهر القراءة", systemImage: "paintpalette") { sheet = .appearance }
             } label: {
-                CircleIcon(systemName: "line.3.horizontal")
+                CircleIcon(systemName: "line.3.horizontal", compact: true)
             }
             .accessibilityLabel("قائمة القارئ")
         }
         .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.vertical, 1)
         .background { palette.bar.ignoresSafeArea(edges: .top) }
         .overlay(alignment: .bottom) { palette.border.frame(height: 1) }
     }
@@ -177,10 +182,10 @@ struct ReaderView: View {
                     .minimumScaleFactor(0.7)
                     .frame(maxWidth: 130, alignment: .leading)
                 Spacer()
-                Button(action: toggleNight) { CircleIcon(systemName: palette.isNight ? "sun.max" : "moon") }
+                Button(action: toggleNight) { CircleIcon(systemName: palette.isNight ? "sun.max" : "moon", compact: true) }
                     .accessibilityLabel(palette.isNight ? "الوضع النهاري" : "الوضع الليلي")
                 Button { withAnimation(.easeInOut(duration: 0.25)) { isImmersive = true } } label: {
-                    CircleIcon(systemName: "arrow.up.left.and.arrow.down.right")
+                    CircleIcon(systemName: "arrow.up.left.and.arrow.down.right", compact: true)
                 }
                 .accessibilityLabel("القراءة الكاملة")
                 .accessibilityHint("للخروج انقر مرتين على الصفحة")
@@ -188,7 +193,7 @@ struct ReaderView: View {
         }
         .padding(.leading, 14)
         .padding(.trailing, 8)
-        .padding(.vertical, 4)
+        .padding(.vertical, 1)
         .background { palette.bar.ignoresSafeArea(edges: .bottom) }
         .overlay(alignment: .top) { palette.border.frame(height: 1) }
     }

@@ -43,7 +43,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test -project Bayan.xcodeproj -scheme Bayan \
-            -destination "id=$SIMULATOR" -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            -destination "id=$SIMULATOR" -derivedDataPath build \
             | tee build.log | grep -E "error:|warning:|Test Case|TEST|BUILD" || { tail -60 build.log; exit 1; }
 
       - name: Screenshots
@@ -82,6 +82,7 @@ jobs:
           mkdir -p crashes
           find ~/Library/Logs/DiagnosticReports -name 'Bayan*' -exec cp {} crashes/ \; 2>/dev/null || true
           ls -la crashes
+          ls build/Build/Products/Debug-iphonesimulator/Bayan.app | grep lproj || echo "no localization folder"
 
       - uses: actions/upload-artifact@v4
         if: always()

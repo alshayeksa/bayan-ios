@@ -14,6 +14,13 @@
 			remoteGlobalIDString = B00000000000000000000006;
 			remoteInfo = Bayan;
 		};
+		B00000000000000000000031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B00000000000000000000006;
+			remoteInfo = Bayan;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -21,6 +28,7 @@
 		B00000000000000000000010 /* BayanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BayanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B00000000000000000000020 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B00000000000000000000022 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		B00000000000000000000032 /* BayanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BayanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +40,11 @@
 		B00000000000000000000005 /* BayanTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = BayanTests;
+			sourceTree = "<group>";
+		};
+		B00000000000000000000033 /* BayanUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BayanUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -51,6 +64,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B00000000000000000000034 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -59,6 +79,7 @@
 			children = (
 				B00000000000000000000004 /* Bayan */,
 				B00000000000000000000005 /* BayanTests */,
+				B00000000000000000000033 /* BayanUITests */,
 				B00000000000000000000021 /* Config */,
 				B00000000000000000000022 /* README.md */,
 				B00000000000000000000003 /* Products */,
@@ -70,6 +91,7 @@
 			children = (
 				B00000000000000000000007 /* Bayan.app */,
 				B00000000000000000000010 /* BayanTests.xctest */,
+				B00000000000000000000032 /* BayanUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -126,6 +148,27 @@
 			productReference = B00000000000000000000010 /* BayanTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B00000000000000000000035 /* BayanUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0000000000000000000003A /* Build configuration list for PBXNativeTarget "BayanUITests" */;
+			buildPhases = (
+				B00000000000000000000036 /* Sources */,
+				B00000000000000000000034 /* Frameworks */,
+				B00000000000000000000037 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B00000000000000000000030 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B00000000000000000000033 /* BayanUITests */,
+			);
+			name = BayanUITests;
+			productName = BayanUITests;
+			productReference = B00000000000000000000032 /* BayanUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -140,6 +183,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					B0000000000000000000000F = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = B00000000000000000000006;
+					};
+					B00000000000000000000035 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = B00000000000000000000006;
 					};
@@ -161,6 +208,7 @@
 			targets = (
 				B00000000000000000000006 /* Bayan */,
 				B0000000000000000000000F /* BayanTests */,
+				B00000000000000000000035 /* BayanUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -174,6 +222,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B00000000000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B00000000000000000000037 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -197,6 +252,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B00000000000000000000036 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -204,6 +266,11 @@
 			isa = PBXTargetDependency;
 			target = B00000000000000000000006 /* Bayan */;
 			targetProxy = B0000000000000000000000E /* PBXContainerItemProxy */;
+		};
+		B00000000000000000000030 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B00000000000000000000006 /* Bayan */;
+			targetProxy = B00000000000000000000031 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -320,6 +387,32 @@
 			};
 			name = Release;
 		};
+		B00000000000000000000038 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.quranwaqf.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Bayan;
+			};
+			name = Debug;
+		};
+		B00000000000000000000039 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.quranwaqf.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Bayan;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -346,6 +439,15 @@
 			buildConfigurations = (
 				B0000000000000000000001A /* Debug */,
 				B0000000000000000000001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0000000000000000000003A /* Build configuration list for PBXNativeTarget "BayanUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B00000000000000000000038 /* Debug */,
+				B00000000000000000000039 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
