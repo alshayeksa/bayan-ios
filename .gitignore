@@ -4,3 +4,7 @@ ios/build.log
 xcuserdata/
 *.xcuserstate
 .DS_Store
+
+# App Store Connect keys: never commit
+*.p8
+ios/kys-p8/
