@@ -1,0 +1,82 @@
+# Takes raw App Store screenshots on the sizes Apple asks for: a 6.9" iPhone and a 13" iPad.
+# The captions and background are added afterwards by ios/scripts/frame_screenshots.py.
+name: Store screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_2[6-9]*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - name: Pick simulators
+        run: |
+          pick() {
+            xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          pattern = re.compile(sys.argv[1])
+          devices = [d for r, ds in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in ds]
+          match = [d for d in devices if pattern.search(d["name"])]
+          print(match[-1]["udid"], match[-1]["name"], file=sys.stderr)
+          print(match[-1]["udid"])' "$1"
+          }
+          echo "PHONE=$(pick 'iPhone .*Pro Max')" >> "$GITHUB_ENV"
+          echo "PAD=$(pick 'iPad Pro.*13')" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project Bayan.xcodeproj -scheme Bayan -destination "id=$PHONE" \
+            -derivedDataPath build | grep -E "error:|BUILD" || exit 1
+
+      - name: Screenshots
+        run: |
+          app=build/Build/Products/Debug-iphonesimulator/Bayan.app
+          mkdir -p store/phone store/pad
+          for device in "$PHONE" "$PAD"; do
+            xcrun simctl boot "$device" || true
+            xcrun simctl bootstatus "$device" -b
+            xcrun simctl status_bar "$device" override --time 9:41 --dataNetwork wifi --wifiMode active \
+              --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            xcrun simctl install "$device" "$app"
+          done
+          shoot() {
+            device=$1; folder=$2; name=$3; shift 3
+            xcrun simctl launch --terminate-running-process "$device" org.quranwaqf \
+              -verse_hint_count 99 -whats_new_seen 2.0 -appearance light "$@"
+            sleep 6
+            xcrun simctl io "$device" screenshot "store/$folder/$name.png"
+          }
+          for pair in "$PHONE phone" "$PAD pad"; do
+            set -- $pair
+            shoot $1 $2 1-page -open_page 2
+            shoot $1 $2 2-verse -open_verse 2:255
+            shoot $1 $2 3-home
+            shoot $1 $2 4-night -open_page 50 -appearance dark
+            shoot $1 $2 5-ivory -open_page 106 -reading_theme ivoryGold
+            shoot $1 $2 6-index -open_screen index
+            shoot $1 $2 7-khatmah -open_screen khatmah
+          done
+          python3 -c "import struct,glob
+          for f in sorted(glob.glob('store/*/*.png')):
+              w,h=struct.unpack('>II',open(f,'rb').read()[16:24]); print(f,w,h)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-raw
+          path: ios/store
