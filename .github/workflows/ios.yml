@@ -55,7 +55,8 @@ jobs:
             xcrun simctl bootstatus "$device" -b
             xcrun simctl install "$device" "$app"
           done
-          xcrun simctl launch "$SIMULATOR" org.quranwaqf; sleep 6
+          # The test run already opened the app once, so clear the "seen" flag.
+          xcrun simctl launch --terminate-running-process "$SIMULATOR" org.quranwaqf -verse_hint_count 99 -whats_new_seen none; sleep 6
           xcrun simctl io "$SIMULATOR" screenshot shots/01-whats-new.png
           shoot "$SIMULATOR" 02-home -whats_new_seen 2.0
           shoot "$SIMULATOR" 03-page-1 -open_page 1
