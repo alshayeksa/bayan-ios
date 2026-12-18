@@ -48,35 +48,42 @@ jobs:
         run: |
           app=build/Build/Products/Debug-iphonesimulator/Bayan.app
           mkdir -p store/phone store/pad
-          for device in "$PHONE" "$PAD"; do
-            xcrun simctl boot "$device" || true
-            xcrun simctl bootstatus "$device" -b
-            xcrun simctl status_bar "$device" override --time 9:41 --dataNetwork wifi --wifiMode active \
-              --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-            xcrun simctl install "$device" "$app"
-          done
+          # simctl can hang; give every call a limit.
+          limit() { seconds=$1; shift; perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"; }
           shoot() {
             device=$1; folder=$2; name=$3; shift 3
-            xcrun simctl launch --terminate-running-process "$device" org.quranwaqf \
-              -verse_hint_count 99 -whats_new_seen 2.0 -appearance light "$@"
+            for attempt in 1 2; do
+              limit 60 xcrun simctl launch --terminate-running-process "$device" org.quranwaqf \
+                -verse_hint_count 99 -whats_new_seen 2.0 -appearance light "$@" && break
+              echo "launch retry $name"; sleep 3
+            done
             sleep 6
-            xcrun simctl io "$device" screenshot "store/$folder/$name.png"
+            limit 60 xcrun simctl io "$device" screenshot "store/$folder/$name.png"
           }
+          # One simulator at a time: two at once run the runner out of memory.
           for pair in "$PHONE phone" "$PAD pad"; do
             set -- $pair
-            shoot $1 $2 1-page -open_page 2
-            shoot $1 $2 2-verse -open_verse 2:255
-            shoot $1 $2 3-home
-            shoot $1 $2 4-night -open_page 50 -appearance dark
-            shoot $1 $2 5-ivory -open_page 106 -reading_theme ivoryGold
-            shoot $1 $2 6-index -open_screen index
-            shoot $1 $2 7-khatmah -open_screen khatmah
+            device=$1; folder=$2
+            limit 300 xcrun simctl boot "$device" || true
+            limit 600 xcrun simctl bootstatus "$device" -b > /dev/null
+            limit 60 xcrun simctl status_bar "$device" override --time 9:41 --dataNetwork wifi --wifiMode active \
+              --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+            limit 180 xcrun simctl install "$device" "$app"
+            shoot $device $folder 1-page -open_page 2
+            shoot $device $folder 2-verse -open_verse 2:255
+            shoot $device $folder 3-home
+            shoot $device $folder 4-night -open_page 50 -appearance dark
+            shoot $device $folder 5-ivory -open_page 106 -reading_theme ivoryGold
+            shoot $device $folder 6-index -open_screen index
+            shoot $device $folder 7-khatmah -open_screen khatmah
+            limit 120 xcrun simctl shutdown "$device" || true
           done
           python3 -c "import struct,glob
           for f in sorted(glob.glob('store/*/*.png')):
               w,h=struct.unpack('>II',open(f,'rb').read()[16:24]); print(f,w,h)"
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: store-raw
           path: ios/store
