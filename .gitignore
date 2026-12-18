@@ -1,0 +1,6 @@
+ios/build/
+ios/shots/
+ios/build.log
+xcuserdata/
+*.xcuserstate
+.DS_Store
