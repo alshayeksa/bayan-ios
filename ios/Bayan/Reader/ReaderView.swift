@@ -37,6 +37,9 @@ struct ReaderView: View {
     init(destination: AppModel.ReaderDestination) {
         _page = State(initialValue: destination.page)
         _selectedVerse = State(initialValue: destination.verse)
+        if destination.showsActions, let verse = destination.verse {
+            _sheet = State(initialValue: .verse(VerseReference(verse: verse, page: destination.page)))
+        }
     }
 
     private var content: MushafPage? { MushafLibrary.shared.page(page)?.page }

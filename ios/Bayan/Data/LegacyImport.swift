@@ -50,6 +50,7 @@ enum LegacyImport {
         }
     }
 
+    @MainActor
     private static func importKhatmah() {
         guard !KhatmahStore.file.exists,
               let json = asyncStorageValue(forKey: "@quranapp/khatmah-state"),

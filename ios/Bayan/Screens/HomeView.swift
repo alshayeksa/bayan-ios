@@ -13,6 +13,8 @@ struct HomeView: View {
     @Environment(KhatmahStore.self) private var khatmah
     @Environment(\.palette) private var palette
     @State private var sheet: Sheet?
+    @State private var showsKhatmah = false
+    @State private var showsAbout = false
 
     static let whatsNewVersion = "2.0"
 
@@ -77,7 +79,25 @@ struct HomeView: View {
             case .whatsNew: WhatsNewView()
             }
         }
-        .onAppear {
+        .navigationDestination(isPresented: $showsKhatmah) { KhatmahView() }
+        .navigationDestination(isPresented: $showsAbout) { AboutView() }
+        .task {
+            #if DEBUG
+            if let screen = model.launchScreen {
+                model.launchScreen = nil
+                switch screen {
+                case "index": sheet = .index
+                case "search": sheet = .search
+                case "bookmarks": sheet = .bookmarks
+                case "khatmah": showsKhatmah = true
+                case "about": showsAbout = true
+                default: break
+                }
+                return
+            }
+            #endif
+            // Presenting during the first layout pass is ignored, so wait a moment.
+            try? await Task.sleep(for: .milliseconds(450))
             guard settings.seenVersion != Self.whatsNewVersion, model.readerPage == nil else { return }
             settings.seenVersion = Self.whatsNewVersion
             sheet = .whatsNew

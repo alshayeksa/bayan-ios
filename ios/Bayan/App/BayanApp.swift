@@ -33,6 +33,8 @@ final class AppModel {
     struct ReaderDestination: Hashable {
         var page: Int
         var verse: VerseKey?
+        /// Opens the verse's actions as soon as the reader appears.
+        var showsActions = false
     }
 
     init() {
@@ -42,7 +44,27 @@ final class AppModel {
         bookmarks = BookmarkStore()
         khatmah = KhatmahStore()
         player = RecitationPlayer(settings: settings)
+        #if DEBUG
+        applyLaunchArguments()
+        #endif
     }
+
+    #if DEBUG
+    /// Opens a screen straight away, for screenshots and UI checks:
+    /// `-open_page 100`, `-open_verse 2:255`, `-open_screen khatmah`.
+    var launchScreen: String?
+
+    private func applyLaunchArguments() {
+        let arguments = UserDefaults.standard
+        if let verse = arguments.string(forKey: "open_verse").flatMap(VerseKey.init),
+           let page = ContentStore.shared.pageNumber(of: verse) {
+            readerPage = ReaderDestination(page: page, verse: verse, showsActions: true)
+        } else if arguments.integer(forKey: "open_page") > 0 {
+            openReader(page: arguments.integer(forKey: "open_page"))
+        }
+        launchScreen = arguments.string(forKey: "open_screen")
+    }
+    #endif
 
     func openReader(page: Int, verse: VerseKey? = nil) {
         readerPage = ReaderDestination(page: QuranIndex.clampPage(page), verse: verse)
