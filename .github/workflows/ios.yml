@@ -76,10 +76,18 @@ jobs:
           shoot "$SIMULATOR" 11-home-night -appearance dark -whats_new_seen 2.0
           shoot "$IPAD" 12-ipad-page -open_page 300 -whats_new_seen 2.0
 
+      - name: Collect crash reports
+        if: always()
+        run: |
+          mkdir -p crashes
+          find ~/Library/Logs/DiagnosticReports -name 'Bayan*' -exec cp {} crashes/ \; 2>/dev/null || true
+          ls -la crashes
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ios-result
           path: |
             ios/shots
+            ios/crashes
             ios/build.log
